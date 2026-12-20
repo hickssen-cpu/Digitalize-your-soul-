@@ -1,0 +1,16 @@
+export async function GET(request) {
+  const { searchParams } = new URL(request.url);
+  const query = searchParams.get("query") || "cyberpunk neon";
+
+  const res = await fetch(
+    `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=9`,
+    {
+      headers: {
+        Authorization: `Client-ID ${process.env.UNSPLASH_ACCESS_KEY}`,
+      },
+    }
+  );
+
+  const data = await res.json();
+  return Response.json(data, { status: res.status });
+}
